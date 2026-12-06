@@ -761,7 +761,8 @@ NAVY = hx('14233F')
 RED = hx('B3261E')
 GOLD = hx('E9B44C')
 GREY = hx('6B6B6B')
-BADGE = {'OFFICIAL': hx('1F6F43'), 'REPORTED': hx('B7791F'), 'CLAIM': hx('6B3FA0')}
+BADGE = {'OFFICIAL': hx('1F6F43'), 'REPORTED': hx('B7791F'), 'CLAIM': hx('6B3FA0'),
+         'SCHEDULED': hx('6B5B7A'), 'CONFIRMED': hx('14532D')}
 REGION = {'ME': hx('B3261E'), 'EU': hx('2F5DA8'), 'EASIA': hx('0E7C86'),
           'SASIA': hx('C2410C'), 'SEASIA': hx('15803D'), 'AFRICA': hx('B7791F'),
           'OCEANIA': hx('0369A1'), 'NAM': hx('1E3A8A'), 'LATAM': hx('9D174D'),
@@ -1061,10 +1062,220 @@ def scene_convoy(s, tmp, fonts):
     s.fill_rect(112, 8, 3, 6, hx('2F5D1F'))
 
 
-SCENES = {1: scene_gaza, 2: scene_kaniv, 3: scene_fujian, 4: scene_reko,
+def scene_knesset_lead(s, tmp, fonts):
+    # navy night sky
+    s.vgrad(0, 0, 248, 100, hx('0B1430'), hx('1E2A4A'), noise=True)
+    for (sx, sy) in [(12, 8), (30, 15), (52, 6), (70, 12), (95, 5), (118, 10),
+                     (140, 7), (160, 14), (185, 6), (205, 11), (225, 8), (240, 13),
+                     (18, 22), (45, 20), (88, 18), (130, 22), (170, 20), (210, 19),
+                     (235, 22), (60, 26)]:
+        s.fill_rect(sx, sy, 1, 1, (255, 255, 255))
+    # parliament building (beige), main block
+    s.fill_rect(0, 56, 168, 36, hx('D8CDB2'))
+    # pediment (triangular roof) over the centre
+    s.poly([(54, 56), (84, 32), (114, 56)], hx('E8DFC8'))
+    s.fill_rect(0, 54, 168, 3, hx('C9BFA5'))
+    # columns
+    for cx in range(10, 166, 20):
+        s.fill_rect(cx, 60, 7, 28, hx('E8DFC8'))
+        s.fill_rect(cx - 1, 58, 9, 3, hx('E8DFC8'))
+        s.fill_rect(cx - 1, 88, 9, 3, hx('E8DFC8'))
+    # lit windows between columns
+    for wx in [22, 42, 62, 102, 122, 142]:
+        s.fill_rect(wx, 66, 6, 10, hx('C9A24A'))
+    # door
+    s.fill_rect(79, 76, 10, 16, hx('3A2A1A'))
+    # ground
+    s.fill_rect(0, 92, 248, 8, hx('101018'))
+    # big clock at (212, 48) r 34: halo, face, ticks, hands near midnight
+    s.glow(212, 48, 40, hx('FFF3C9'), 0.35)
+    s.circle(212, 48, 34, hx('2A2A2A'))
+    s.circle(212, 48, 31, hx('FFFDF8'))
+    for k in range(12):
+        ang = math.radians(k * 30 - 90)
+        x0 = 212 + 27 * math.cos(ang)
+        y0 = 48 + 27 * math.sin(ang)
+        x1 = 212 + 30 * math.cos(ang)
+        y1 = 48 + 30 * math.sin(ang)
+        s.line(x0, y0, x1, y1, hx('2A2A2A'), 1)
+    s.line(212, 48, 208, 28, hx('2A2A2A'), 2)
+    s.line(212, 48, 212, 34, hx('2A2A2A'), 2)
+    s.circle(212, 48, 3, hx('2A2A2A'))
+
+
+# ---------- thumb scenes (70 x 78, portrait) ----------
+def t_reko(s, tmp, fonts):
+    s.vgrad(0, 0, 70, 78, hx('E8A56B'), hx('7A4A2B'))
+    s.circle(52, 12, 5, hx('FFE9B0'))
+    s.poly([(0, 78), (0, 48), (25, 38), (50, 46), (70, 40), (70, 78)],
+           hx('8A5A34'))
+    s.poly([(0, 78), (0, 60), (35, 54), (70, 58), (70, 78)], hx('6B4423'))
+    s.line(35, 62, 35, 26, hx('2A1A10'), 2)
+    s.line(35, 26, 24, 62, hx('2A1A10'), 2)
+    s.line(35, 26, 46, 62, hx('2A1A10'), 2)
+    s.line(27, 48, 43, 48, hx('2A1A10'), 1)
+    s.line(35, 40, 52, 56, hx('2A1A10'), 2)
+    s.fill_rect(8, 64, 16, 7, hx('D8A03A'))
+    s.fill_rect(20, 60, 6, 5, hx('D8A03A'))
+    s.circle(12, 71, 2, hx('111111'))
+    s.circle(21, 71, 2, hx('111111'))
+    s.ellipse(35, 74, 24, 3, hx('000000'), 0.35)
+
+
+def t_hormuz(s, tmp, fonts):
+    s.vgrad(0, 0, 70, 40, hx('4A3A5C'), hx('1E2A44'))
+    s.vgrad(0, 40, 70, 38, hx('2E4A6B'), hx('1E2A44'))
+    for (tx, tw) in [(6, 28), (38, 26)]:
+        s.fill_rect(tx, 46, tw, 9, hx('14181F'))
+        s.fill_rect(tx + tw - 8, 40, 7, 6, hx('14181F'))
+        s.fill_rect(tx + 3, 55, tw - 6, 3, hx('0A0E14'))
+    s.glow(18, 42, 12, hx('FF8A3D'), 0.9)
+    s.circle(18, 40, 4, hx('FFD23D'))
+    s.circle(22, 34, 4, hx('5B5B66'), 0.6)
+    s.glow(52, 44, 10, hx('FF8A3D'), 0.9)
+    s.circle(52, 42, 3, hx('FFD23D'))
+    s.line(48, 8, 38, 20, hx('8A8A95'), 1)
+    s.poly([(38, 20), (44, 18), (41, 24)], hx('1A1A1A'))
+    for (wx, wy) in [(10, 64), (30, 68), (50, 64), (20, 72), (45, 72)]:
+        s.line(wx, wy, wx + 10, wy, hx('9AB4CC'), 1)
+
+
+def t_fujian(s, tmp, fonts):
+    s.vgrad(0, 0, 70, 30, hx('9AA8B5'), hx('C7CFD6'))
+    s.vgrad(0, 30, 70, 48, hx('6E8B5E'), hx('3F5A3A'), noise=True)
+    for (tx, ty, tr) in [(8, 44, 7), (20, 48, 8), (58, 46, 7), (64, 52, 6)]:
+        s.circle(tx, ty, tr, hx('33502F'), 0.8)
+    s.ellipse(35, 66, 22, 26, hx('C9C3B5'))
+    s.ellipse(35, 66, 18, 22, hx('141414'))
+    s.glow(35, 56, 12, hx('FF9A2A'), 0.9)
+    s.glow(35, 58, 6, hx('FFD23D'), 0.9)
+    s.fill_rect(28, 54, 14, 6, hx('0A0A0A'))
+    for (cx, cy, r) in [(35, 22, 7), (30, 14, 8), (40, 8, 9), (28, 6, 6)]:
+        s.circle(cx, cy, r, hx('2A2A2A'), 0.7)
+    s.poly([(10, 78), (28, 72), (42, 72), (60, 78)], hx('3A3A3A'))
+    s.fill_rect(46, 66, 18, 8, hx('C22A1E'))
+    s.fill_rect(46, 66, 18, 2, hx('FFFFFF'))
+    s.circle(50, 74, 2, hx('111111'))
+    s.circle(60, 74, 2, hx('111111'))
+    s.ellipse(35, 76, 18, 2, hx('000000'), 0.35)
+
+
+def t_capitol(s, tmp, fonts):
+    s.vgrad(0, 0, 70, 78, hx('2A3A5C'), hx('6B7FA3'))
+    s.circle(55, 12, 5, hx('FFE9B0'))
+    s.ellipse(35, 52, 22, 14, hx('E8E8E8'))
+    s.fill_rect(14, 52, 42, 8, hx('E8E8E8'))
+    s.fill_rect(31, 32, 8, 6, hx('E8E8E8'))
+    s.circle(35, 30, 3, hx('E8E8E8'))
+    for cx in range(18, 54, 8):
+        s.fill_rect(cx, 60, 3, 4, hx('D0D0D0'))
+    s.fill_rect(8, 60, 54, 3, hx('C9C9C9'))
+    s.fill_rect(28, 54, 14, 6, hx('3A3A3A'))
+    s.fill_rect(0, 70, 70, 8, hx('1E2A44'))
+    s.ellipse(35, 74, 20, 2, hx('000000'), 0.35)
+
+
+def t_jobs(s, tmp, fonts):
+    s.fill_rect(0, 0, 70, 78, hx('F6F1E6'))
+    s.vgrad(0, 0, 70, 20, hx('F6F1E6'), hx('E8DFC8'))
+    s.line(8, 46, 62, 46, hx('6B6B6B'), 1)
+    for (bx, bh) in [(12, 22), (26, 14), (40, 26), (52, 10)]:
+        s.fill_rect(bx, 46 - bh, 8, bh, hx('2F5DA8'))
+    s.fill_rect(52, 46, 8, 16, hx('B3261E'))
+    s.line(52, 46, 60, 46, hx('B3261E'), 2)
+    s.fill_rect(0, 66, 70, 12, hx('E8DFC8'))
+    s.ellipse(35, 74, 18, 2, hx('000000'), 0.25)
+
+
+def t_crypto(s, tmp, fonts):
+    s.vgrad(0, 0, 70, 78, hx('16233F'), hx('0E1830'))
+    for gx in range(0, 70, 12):
+        s.line(gx, 0, gx, 78, hx('2A4A7A'), 1)
+    for gy in range(0, 78, 12):
+        s.line(0, gy, 70, gy, hx('2A4A7A'), 1)
+    for (nx, ny) in [(12, 14), (30, 10), (52, 16), (58, 12), (16, 58),
+                     (44, 62), (60, 56)]:
+        s.circle(nx, ny, 2, hx('4A7AB8'))
+    s.glow(35, 36, 16, hx('E9B44C'), 0.8)
+    s.circle(35, 36, 13, hx('2A2A2A'))
+    s.circle(35, 36, 10, hx('16233F'))
+    s.fill_rect(24, 38, 22, 5, hx('16233F'))
+    rrect(s, 22, 42, 26, 18, 4, hx('E9B44C'))
+    s.line(35, 44, 32, 48, hx('2A2A2A'), 2)
+    s.line(32, 48, 37, 52, hx('2A2A2A'), 2)
+    s.line(37, 52, 33, 56, hx('2A2A2A'), 2)
+
+
+def t_gambia(s, tmp, fonts):
+    s.vgrad(0, 0, 70, 78, hx('E8DCC0'), hx('C9B98A'))
+    s.circle(55, 12, 5, hx('FFE9B0'))
+    s.fill_rect(0, 62, 70, 16, hx('8A6A3A'))
+    s.ellipse(35, 52, 18, 6, hx('A06A2A'))
+    s.fill_rect(18, 40, 34, 14, hx('A06A2A'))
+    s.ellipse(35, 40, 18, 6, hx('C98A3A'))
+    s.fill_rect(30, 39, 10, 2, hx('2A1A10'))
+    s.circle(35, 22, 5, hx('8A8A8A'))
+    s.circle(35, 22, 4, hx('FFFDF8'))
+    s.line(35, 12, 35, 16, hx('8A8A8A'), 1)
+    s.ellipse(35, 70, 16, 2, hx('000000'), 0.3)
+
+
+def t_phone(s, tmp, fonts):
+    s.vgrad(0, 0, 70, 78, hx('E8E8E8'), hx('C9C9C9'))
+    rrect(s, 14, 8, 32, 54, 5, hx('1A1A1A'))
+    rrect(s, 17, 12, 26, 46, 3, hx('2A4A6B'))
+    cols = [hx('E9B44C'), hx('2F5DA8'), hx('1F6F43'), hx('B3261E'), hx('6B3FA0'),
+            hx('0E7C86'), hx('C2410C'), hx('15803D'), hx('B7791F')]
+    for ix in range(3):
+        for iy in range(3):
+            s.fill_rect(20 + ix * 8, 15 + iy * 13, 6, 10, cols[iy * 3 + ix])
+    s.circle(52, 52, 13, hx('B3261E'))
+    s.circle(52, 52, 10, hx('FFFDF8'))
+    draw_text(tmp, 52 * 2, 52 * 2 + 8, fonts['sans_bold'], 22, RED, '16',
+              align='center')
+    s.line(44, 60, 60, 44, hx('B3261E'), 3)
+    s.ellipse(30, 72, 18, 2, hx('000000'), 0.3)
+
+
+def t_gaia(s, tmp, fonts):
+    s.vgrad(0, 0, 70, 78, hx('0B1430'), hx('1E2A4A'))
+    for (sx, sy) in [(8, 8), (20, 14), (35, 6), (50, 12), (62, 8), (15, 24),
+                     (30, 28), (48, 24), (60, 30), (10, 40), (25, 44), (45, 42),
+                     (58, 48), (12, 56), (35, 54), (55, 60), (20, 66), (48, 68)]:
+        s.fill_rect(sx, sy, 1, 1, (255, 255, 255))
+    s.circle(55, 12, 4, hx('FFE9B0'))
+    s.glow(35, 40, 14, hx('E9B44C'), 0.6)
+    s.ellipse(35, 40, 18, 6, hx('E9B44C'))
+    s.poly([(17, 40), (53, 40), (46, 52), (24, 52)], hx('C9962A'))
+    s.fill_rect(31, 34, 8, 8, hx('E9B44C'))
+    s.circle(35, 32, 3, hx('FFF3C9'))
+    s.ellipse(35, 70, 16, 2, hx('000000'), 0.3)
+
+
+def t_convoy(s, tmp, fonts):
+    s.vgrad(0, 0, 70, 78, hx('C9CFD6'), hx('9AA8B5'))
+    s.poly([(0, 78), (22, 48), (48, 48), (70, 78)], hx('5A5A5A'))
+    s.line(35, 78, 35, 50, hx('FFFFFF'), 1)
+    for (sx, sy) in [(14, 44), (30, 40), (46, 44)]:
+        s.fill_rect(sx, sy, 16, 8, hx('2A2A2A'))
+        s.fill_rect(sx + 2, sy - 4, 10, 4, hx('2A2A2A'))
+        s.fill_rect(sx + 3, sy - 3, 4, 3, hx('9AB4CC'))
+        s.circle(sx + 4, sy + 8, 2, hx('111111'))
+        s.circle(sx + 12, sy + 8, 2, hx('111111'))
+    for (px, py) in [(20, 30), (28, 26), (42, 24), (52, 28)]:
+        s.circle(px, py, 1, hx('3A3A3A'))
+    s.fill_rect(46, 12, 3, 5, hx('2F5D1F'))
+    s.ellipse(35, 72, 18, 2, hx('000000'), 0.3)
+
+
+SCENES = {1: scene_gaza, 2: scene_kaniv, 3: scene_knesset_lead, 4: scene_reko,
           5: scene_hormuz, 6: scene_knesset, 7: scene_capitol, 8: scene_jobs,
           9: scene_crypto, 10: scene_gambia, 11: scene_phone, 12: scene_gaia,
           13: scene_convoy}
+
+THUMB_SCENES = {4: t_reko, 5: t_hormuz, 6: t_fujian, 7: t_capitol, 8: t_jobs,
+                9: t_crypto, 10: t_gambia, 11: t_phone, 12: t_gaia,
+                13: t_convoy}
 
 
 # ---------- map ----------
@@ -1122,21 +1333,31 @@ CONTINENTS = [
 ]
 
 # (label, lat, lon) numbered pins; 9 online and 12 space are legend-only
-PINS = [(1, 31.5, 34.47), (2, 49.75, 31.46), (3, 25.9, 118.3), (4, 29.1, 62.0),
-        (5, 26.6, 56.3), (6, 31.78, 35.22), ('7\u00b78', 38.9, -77.0),
+PINS = [(1, 31.5, 34.47), (2, 49.75, 31.46), (3, 31.78, 35.22), (4, 29.1, 62.0),
+        (5, 26.6, 56.3), (6, 25.9, 118.3), ('7\u00b78', 38.9, -77.0),
         (10, 13.45, -16.58), (11, -33.9, 151.2), (13, 8.0, -66.0)]
 DOTS = [(-4, 138), (-1.8, -78.2), (50.9, 1.4), (-15.8, -47.9), (14.7, -17.2),
         (15.4, 44.2), (33.9, 35.5), (51.5, -0.1), (48.86, 2.35), (24.47, 54.37),
         (30.0, -94.0), (36.2, -94.5)]
-LEGEND = [('1', 'Gaza City'), ('2', 'Kyiv/Kaniv'), ('3', 'Fujian'),
-          ('4', 'Reko Diq'), ('5', 'Hormuz'), ('6', 'Jerusalem'),
-          ('7\u00b78', 'Washington'), ('9', 'online'), ('10', 'Banjul'),
-          ('11', 'Australia'), ('12', 'space'), ('13', 'Venezuela')]
+LEGEND = [('1', 'Gaza City', 'ME'), ('2', 'Kyiv/Kaniv', 'EU'),
+          ('3', 'Jerusalem', 'ME'), ('4', 'Reko Diq', 'SASIA'),
+          ('5', 'Hormuz', 'ME'), ('6', 'Fujian', 'EASIA'),
+          ('7\u00b78', 'Washington', 'NAM'), ('9', 'Online (AI)', 'WORLD'),
+          ('10', 'Banjul', 'AFRICA'), ('11', 'Australia', 'OCEANIA'),
+          ('12', 'Space (Gaia)', 'WORLD'), ('13', 'Venezuela', 'LATAM'),
+          ('24', 'Yemen', 'ME'), ('25', 'Lebanon', 'ME')]
 
 
 def _project(lon, lat, mx, my, mw, mh):
     return (mx + (lon + 130) / 290.0 * mw,
             my + (65 - lat) / 110.0 * mh)
+
+
+# Middle East pins shown enlarged in the zoom box, not on the main map.
+ZOOM_PINS = [(1, 31.5, 34.47), (3, 31.78, 35.22), (5, 26.6, 56.3),
+             (24, 24.6, 46.7), (25, 33.9, 35.5)]
+# hand-placed centres inside the zoom box (box is 85 x 50)
+ZOOM_XY = {25: (15, 12), 3: (45, 10), 5: (68, 28), 1: (18, 36), 24: (45, 38)}
 
 
 def draw_map(c, mx, my, mw, mh, fonts):
@@ -1158,39 +1379,43 @@ def draw_map(c, mx, my, mw, mh, fonts):
     for (lat, lon) in DOTS:
         dx, dy = _project(lon, lat, 0, 0, mw, mh)
         st.circle(dx, dy, 2.5, hx('6B6B6B'))
-    # pins that collide get offset positions with leader lines
-    off = {6: (17, -14), 5: (18, 12)}
+    # Middle East cluster pins live in the zoom box, not on the main map.
     for (lab, lat, lon) in PINS:
-        px, py = pin_xy[lab]
-        if lab in off:
+        if lab in ZOOM_XY:
             continue
         if lab == '7\u00b78':
             continue
-        st.circle(px, py, 6, RED)
-    for (lab, lat, lon) in PINS:
-        if lab not in off:
-            continue
         px, py = pin_xy[lab]
-        ox, oy = off[lab]
-        st.circle(px + ox, py + oy, 6, RED)
+        st.circle(px, py, 8, RED)
     c.downsample_blit(tmp, mx, my)
-    # leader lines + numerals on the main canvas
+    # numerals on the main canvas
     for (lab, lat, lon) in PINS:
+        if lab in ZOOM_XY:
+            continue
         px, py = pin_xy[lab]
         px += mx
         py += my
-        if lab in off:
-            ox, oy = off[lab]
-            c.line(px, py, px + ox, py + oy, RED, 1)
-            px += ox
-            py += oy
         if lab == '7\u00b78':
-            rrect(c, px - 11, py - 6, 22, 12, 6, RED)
-            draw_text(c, px, py + 3, fonts['sans_bold'], 9, (255, 255, 255),
+            rrect(c, px - 13, py - 7, 26, 14, 6, RED)
+            draw_text(c, px, py + 4, fonts['sans_bold'], 10, (255, 255, 255),
                       '7\u00b78', align='center', box_label='pin78')
             continue
-        draw_text(c, px, py + 3, fonts['sans_bold'], 9, (255, 255, 255),
+        draw_text(c, px, py + 4, fonts['sans_bold'], 10, (255, 255, 255),
                   str(lab), align='center', box_label='pin%d' % lab)
+    # red outline around the Middle East cluster + zoom box (Indian Ocean)
+    zx, zy, zw, zh = mx + 116, my + 65, 85, 50
+    c.rect(mx + 118, my + 28, 34, 22, RED, 1)
+    c.line(mx + 135, my + 50, mx + 140, zy, RED, 1)
+    draw_text(c, zx + zw / 2, zy - 4, fonts['sans_bold'], 9, RED,
+              'MIDDLE EAST ZOOM', 0.3, align='center',
+              box_label='map-zoom-title')
+    c.fill_rect(zx, zy, zw, zh, CARD)
+    c.rect(zx, zy, zw, zh, RED, 1)
+    for lab, (dx, dy) in ZOOM_XY.items():
+        cx, cy = zx + dx, zy + dy
+        c.circle(cx, cy, 8, RED)
+        draw_text(c, cx, cy + 4, fonts['sans_bold'], 10, (255, 255, 255),
+                  str(lab), align='center', box_label='zoomp%d' % lab)
 
 
 # ---------- card furniture ----------
@@ -1251,6 +1476,12 @@ def lead_card(c, x, y, st, fonts):
     c.downsample_blit(tmp, x, y + 4)
     num_disc(c, x, y + 4, st['num'], 11, fonts)
     banner(c, x, y + 4, 248, st['banner'], fonts)
+    if st.get('caption'):
+        f = fonts['sans_bold']
+        tw = text_width(f, 9, st['caption'], 0.3) + 12
+        c.fill_rect(x, y + 88, tw, 16, hx('101018'))
+        draw_text(c, x + 6, y + 99, f, 9, (255, 255, 255), st['caption'], 0.3,
+                  box_label='lead%d-cap' % st['num'])
     ix = x + 8
     iw = w - 16
     draw_text(c, ix, y + 114, fonts['sans_bold'], 9.5, rc, st['region_line'], 0.3,
@@ -1260,8 +1491,8 @@ def lead_card(c, x, y, st, fonts):
               iw, 2, 22, label='lead%d-head' % st['num'])
     draw_para(c, ix, y + 176, fonts['sans'], 11.5, INK, st['dek'],
               iw, 3, 13, label='lead%d-dek' % st['num'])
-    draw_why(c, ix, y + 216, st['why'], iw, fonts, st['num'])
-    draw_text(c, ix, y + 237, fonts['sans'], 9.5, GREY, st['source'],
+    draw_why(c, ix, y + 212, st['why'], iw, fonts, st['num'])
+    draw_text(c, ix, y + 238, fonts['sans'], 9.5, GREY, st['source'],
               box_label='lead%d-src' % st['num'])
 
 
@@ -1271,30 +1502,36 @@ def small_card(c, x, y, st, fonts):
     c.fill_rect(x, y, w, h, CARD)
     c.rect(x, y, w, h, BORDER, 1)
     c.fill_rect(x, y, w, 4, rc)
-    tmp = render_scene(195, 47, SCENES[st['num']], fonts)
+    # left thumbnail 70 x 78, banner strip across its bottom
+    tmp = render_scene(70, 78, THUMB_SCENES[st['num']], fonts)
     c.downsample_blit(tmp, x, y + 4)
     num_disc(c, x, y + 4, st['num'], 9, fonts)
-    banner(c, x, y + 4, 195, st['banner'], fonts)
-    ix = x + 8
-    iw = w - 16
+    c.fill_rect(x, y + 68, 70, 14, NAVY)
+    draw_text(c, x + 35, y + 79, fonts['sans_bold'], 9, (255, 255, 255),
+              st['banner'], 0.3, align='center',
+              box_label='sm%d-banner' % st['num'])
+    # right column: region line, headline, dek
+    tx = x + 76
+    tw = w - 8 - 76
     fb = fonts['sans_bold']
-    bw = text_width(fb, 9, st['badge'], 0.3) + 6
-    rlines, _rsize = fit_fewest(fb, 11, st['region_line'], iw - bw - 6, 2, 9)
+    rlines, rsize = fit_fewest(fb, 9.5, st['region_line'], tw, 2, 9)
     for i, ln in enumerate(rlines):
-        draw_text(c, ix, y + 63 + i * 12, fb, _rsize, rc, ln, 0.3,
+        draw_text(c, tx, y + 16 + i * 12, fb, rsize, rc, ln, 0.3,
                   box_label='sm%d-region%d' % (st['num'], i))
-    badge_chip(c, x + w - 8, y + 54, st['badge'], fonts)
-    hstart = 63 + (len(rlines) - 1) * 12 + 16
-    _hs, hlines = draw_para(c, ix, y + hstart, fonts['serif_bold'], 14, INK,
-                            st['headline'], iw, 2, 16,
+    hstart = 16 + (len(rlines) - 1) * 12 + 13
+    _hs, hlines = draw_para(c, tx, y + hstart, fonts['serif_bold'], 11, INK,
+                            st['headline'], tw, 3, 12,
                             label='sm%d-head' % st['num'])
-    dstart = hstart + (hlines - 1) * 16 + 13
-    dmax = max(1, int((135 - dstart) // 13) + 1)
-    draw_para(c, ix, y + dstart, fonts['sans'], 10.5, INK, st['dek'], iw,
-              dmax, 13, label='sm%d-dek' % st['num'])
+    dstart = hstart + (hlines - 1) * 12 + 11
+    dmax = max(1, int((130 - dstart) // 13) + 1)
+    dlines, dused = fit(fonts['sans'], 10, st['dek'], tw, dmax, 9.0)
+    for i, ln in enumerate(dlines):
+        draw_text(c, tx, y + dstart + i * 13, fonts['sans'], dused, INK, ln,
+                  box_label='sm%d-dek%d' % (st['num'], i))
     if st['source']:
-        draw_text(c, ix, y + 144, fonts['sans'], 9, GREY, st['source'],
+        draw_text(c, x + 8, y + 144, fonts['sans'], 9, GREY, st['source'],
                   box_label='sm%d-src' % st['num'])
+    badge_chip(c, x + w - 8, y + 133, st['badge'], fonts)
 
 
 # ---------- page furniture ----------
@@ -1302,8 +1539,8 @@ def top_bar(c, nstories, nregions, nfields, fonts):
     c.fill_rect(0, 0, W, 22, NAVY)
     draw_text(c, 10, 15, fonts['sans_bold'], 11, (255, 255, 255),
               'THE WORLD IN ONE DAY', 0.3, box_label='topbar-left')
-    right = ('%d STORIES \u00b7 %d REGIONS \u00b7 %d FIELDS \u00b7 ALL HAPPENED OR '
-             'FIRST REPORTED ON SUN 6 DEC 2026' % (nstories, nregions, nfields))
+    right = ('%d STORIES \u00b7 %d REGIONS \u00b7 EACH HAPPENED, WAS REPORTED, OR IS '
+             'SCHEDULED ON SUN 6 DEC' % (nstories, nregions))
     draw_text(c, W - 10, 15, fonts['sans_bold'], 11, GOLD, right, 0.3,
               align='right', box_label='topbar-right')
 
@@ -1342,12 +1579,12 @@ def pills(c, items, fonts):
 
 
 NUMBERS = [
-    ('26', 'dead in Fujian tunnel fire'),
-    ('12', 'killed by Russian strikes in Ukraine'),
-    ('8', 'hostages killed at Reko Diq mine'),
-    ('\u22126,000', 'US jobs in Nov (+90,000 expected)'),
-    ('1.5m', 'Australian under-16 accounts hit'),
-    ('2bn', 'stars in Gaia\u2019s new map'),
+    ('5th', 'Hamas military chief killed since Oct 2023'),
+    ('12', 'killed by Russian strikes'),
+    ('8', 'hostages killed (final toll)'),
+    ('5', 'tankers ablaze (Iran claim)'),
+    ('1.5m', 'under-16 accounts hit'),
+    ('5 days', 'to US shutdown deadline'),
 ]
 
 
@@ -1367,9 +1604,9 @@ def numbers_bar(c, fonts):
 
 TIMELINE = [('Overnight', 'Gaza City strike'),
             ('Overnight', 'Missiles on Kyiv, Kaniv'),
-            ('Sunday', 'Gambia count'),
-            ('Sunday', 'Abu Dhabi F1 finale'),
-            ('22:00 UTC', 'Eisenkot deadline (midnight Israel)')]
+            ('13:00', 'Abu Dhabi GP start (sched.)'),
+            ('22:00', 'Eisenkot deadline (midnight Israel)'),
+            ('Sun', 'Gambia count')]
 
 
 def timeline(c, fonts):
@@ -1407,21 +1644,19 @@ def timeline(c, fonts):
 def also_line(c, x, y, st, fonts, colw):
     f = fonts['sans']
     fb = fonts['sans_bold']
+    rc = REGION[st['region']]
     num = str(st['num'])
-    nw = text_width(fb, 11.5, num)
-    draw_text(c, x, y, fb, 11.5, GREY, num, box_label='also%d-num' % st['num'])
-    tx = x + nw + 5
+    # region-coloured number disc, r=7 (14px), matching the map pins
+    c.circle(x + 7, y + 7, 7, rc)
+    draw_text(c, x + 7, y + 10, fb, 9, (255, 255, 255), num, 0.3,
+              align='center', box_label='also%d-num' % st['num'])
+    tx = x + 18
     place = st['place']
     pw = text_width(fb, 11.5, place)
     badge = st.get('badge')
     src = st.get('source')
-    bw = 0
-    if badge:
-        bw = text_width(fb, 8.5, badge, 0.3) + 12
-    sw = 0
-    if src:
-        sw = text_width(f, 10, ' \u00b7 ' + src)
-    inner = colw - (tx - x) - pw - 5 - bw - sw
+    # text uses the full inner width (no badge/source reservation)
+    inner = colw - (tx - x) - pw - 5
     lines, used = fit(f, 11.5, st['text'], inner, 2, 9.5)
     draw_text(c, tx, y, fb, used, REGION[st['region']], place,
               box_label='also%d-place' % st['num'])
@@ -1448,7 +1683,7 @@ def also_section(c, also, fonts):
     draw_text(c, 10, 778, fonts['sans_bold'], 13, RED, 'ALSO ON SUNDAY 6 DECEMBER',
               0.3, box_label='also-head')
     draw_text(c, W - 10, 778, fonts['sans'], 10, GREY,
-              '20 more stories, each with its source', align='right',
+              '20 more stories', align='right',
               box_label='also-note')
     cols = [10, 352, 694]
     colw = 320
@@ -1459,42 +1694,55 @@ def also_section(c, also, fonts):
 
 
 def date_check(c, fonts):
-    c.rect(10, 960, 1004, 40, RED, 1)
+    c.rect(10, 952, 1004, 42, RED, 1)
     f = fonts['sans_bold']
     lab = 'DATE CHECK'
     lw = text_width(f, 10, lab, 0.3) + 12
-    c.fill_rect(16, 968, lw, 16, RED)
-    draw_text(c, 16 + lw / 2, 979, f, 10, (255, 255, 255), lab, 0.3,
+    c.fill_rect(16, 960, lw, 16, RED)
+    draw_text(c, 16 + lw / 2, 971, f, 10, (255, 255, 255), lab, 0.3,
               align='center', box_label='datecheck-label')
     txt = ('Every story above happened or was first reported on Sunday 6 December 2026 '
-           '(any time zone). Left out as other days\u2019 news: Fort Hood gunman Nidal Hasan '
-           'executed (Sat 5) \u00b7 Congo Ebola deaths pass 6,000 (3\u20134 Dec) \u00b7 Carney: '
-           'Canada to miss 2030 climate goal (3\u20134 Dec). Still to come: Eisenkot\u2019s '
-           'midnight deadline \u00b7 US shutdown deadline Fri 11 Dec.')
-    draw_para(c, 16 + lw + 10, 976, fonts['sans'], 10, INK, txt,
-              1014 - (16 + lw + 10) - 10, 2, 12, label='datecheck')
+           '(any time zone). Some tolls (Fujian, Reko Diq) are final counts first '
+           'published Sunday; the incidents began earlier. Left out as other days\u2019 news: '
+           'Fort Hood gunman Nidal Hasan executed (Sat 5) \u00b7 Congo Ebola deaths pass '
+           '6,000 (3\u20134 Dec) \u00b7 Carney: Canada to miss 2030 climate goal (3\u20134 Dec). '
+           'Still to come: Eisenkot\u2019s midnight deadline \u00b7 US shutdown deadline Fri 11 Dec.')
+    draw_para(c, 16 + lw + 10, 966, fonts['sans'], 9.5, INK, txt,
+              1014 - (16 + lw + 10) - 10, 3, 11.5, label='datecheck')
 
 
 def footer(c, fonts):
     x = 10
-    draw_text(c, x, 1014, fonts['sans_bold'], 9.5, INK, 'HOW SURE:', 0.3,
+    draw_text(c, x, 1008, fonts['sans_bold'], 9.5, INK, 'HOW SURE:', 0.3,
               box_label='foot-label')
     x += text_width(fonts['sans_bold'], 9.5, 'HOW SURE:', 0.3) + 6
     for (badge, meaning) in [('OFFICIAL', 'an authority\u2019s own word or count'),
-                             ('REPORTED', 'carried by a named outlet'),
-                             ('CLAIM', 'one side\u2019s word, unverified')]:
+                             ('CONFIRMED', 'confirmed by several sources'),
+                             ('REPORTED', 'carried by a named outlet')]:
         f = fonts['sans_bold']
         w = text_width(f, 9, badge, 0.3) + 8
-        rrect(c, x, 1005, w, 13, 3, BADGE[badge])
-        draw_text(c, x + w / 2, 1015, f, 9, (255, 255, 255), badge, 0.3,
+        rrect(c, x, 999, w, 12, 3, BADGE[badge])
+        draw_text(c, x + w / 2, 1008, f, 9, (255, 255, 255), badge, 0.3,
                   align='center', box_label='foot-' + badge)
         x += w + 4
-        draw_text(c, x, 1014, fonts['sans'], 9, GREY, meaning,
+        draw_text(c, x, 1008, fonts['sans'], 9, GREY, meaning,
                   box_label='foot-m-' + badge)
         x += text_width(fonts['sans'], 9, meaning) + 10
-    draw_text(c, W - 10, 1014, fonts['sans'], 9, GREY,
+    draw_text(c, W - 10, 1008, fonts['sans'], 9, GREY,
               'All scenes are drawn illustrations, not photographs.',
               align='right', box_label='foot-note')
+    x = 10
+    for (badge, meaning) in [('CLAIM', 'one side\u2019s word, unverified'),
+                             ('SCHEDULED', 'due that day, not yet happened')]:
+        f = fonts['sans_bold']
+        w = text_width(f, 9, badge, 0.3) + 8
+        rrect(c, x, 1012, w, 12, 3, BADGE[badge])
+        draw_text(c, x + w / 2, 1021, f, 9, (255, 255, 255), badge, 0.3,
+                  align='center', box_label='foot-' + badge)
+        x += w + 4
+        draw_text(c, x, 1021, fonts['sans'], 9, GREY, meaning,
+                  box_label='foot-m-' + badge)
+        x += text_width(fonts['sans'], 9, meaning) + 10
 
 
 # ---------- stories (from the spec; facts only from news-1206.md) ----------
@@ -1504,35 +1752,38 @@ LEADS = [
          dek='Army says Nafez Sabih died in an overnight Gaza City strike, the fifth Hamas military commander killed since Oct 2023.',
          why='Hamas loses its armed wing\u2019s chief again',
          source='Israeli military \u00b7 Reuters', badge='CLAIM',
-         banner='5TH COMMANDER', field='war'),
+         banner='5TH COMMANDER', field='war',
+         caption='GAZA CITY \u00b7 OVERNIGHT'),
     dict(num=2, region='EU', region_line='KYIV \u00b7 KANIV \u00b7 UKRAINE',
          headline='Russian strikes kill 12 in Ukraine',
          dek='Missiles hit Kyiv and the Kaniv hydroelectric plant on the Dnipro river.',
          why='A dam on Ukraine\u2019s main river was hit',
-         source='Reuters', badge='REPORTED', banner='12 KILLED', field='war'),
-    dict(num=3, region='EASIA', region_line='FUJIAN \u00b7 CHINA',
-         headline='Truck fire in Fujian tunnel kills 26',
-         dek='A semi-trailer burned in the Jikeng tunnel on the Shenyang\u2013Haikou expressway; most dead were trapped bus passengers.',
-         why='Deadly fire on a main coastal expressway',
-         source='CCTV', badge='OFFICIAL', banner='26 DEAD', field='disaster'),
+         source='Reuters', badge='CONFIRMED', banner='12 KILLED', field='war',
+         caption='KANIV HPP \u00b7 DNIPRO'),
+    dict(num=3, region='ME', region_line='JERUSALEM \u00b7 ISRAEL',
+         headline='Eisenkot faces midnight deadline',
+         dek='Must announce a coalition by Sunday midnight to replace Netanyahu, or ask the president for 14 more days.',
+         why='A coalition deal would replace Netanyahu',
+         source='Israeli politics', badge='SCHEDULED', banner='DEADLINE',
+         field='politics', caption='MIDNIGHT \u00b7 22:00 UTC'),
 ]
 
 SMALLS = [
     dict(num=4, region='SASIA', region_line='BALOCHISTAN \u00b7 PAKISTAN',
-         headline='8 hostages killed in Reko Diq mine attack',
-         dek='3 foreign workers and 5 Pakistanis killed; Barrick halts the mine.',
-         source='Xinhua \u00b7 govt count', badge='OFFICIAL', banner='8 KILLED',
+         headline='Final toll: 8 hostages killed at Reko Diq mine',
+         dek='3 foreign workers (1 Australian, 2 South Africans) and 5 Pakistanis; Barrick halts the mine.',
+         source='govt final count \u00b7 Xinhua', badge='OFFICIAL', banner='8 KILLED',
          field='conflict'),
     dict(num=5, region='ME', region_line='HORMUZ \u00b7 IRAN\u2013US',
-         headline='Iran says 5 tankers ablaze; US F-16 crashes',
-         dek='Iran says it seized the US drone boat that picked up the pilot; US has not confirmed.',
-         source='Iran \u00b7 US military', badge='CLAIM', banner='F-16 DOWN',
+         headline='Iran says 5 tankers ablaze; US probes F-16 loss',
+         dek='Friendly fire under investigation; Iran says it seized the US drone boat that picked up the pilot (unconfirmed).',
+         source='Iran \u00b7 US military', badge='CLAIM', banner='F-16 PROBE',
          field='conflict'),
-    dict(num=6, region='ME', region_line='JERUSALEM \u00b7 ISRAEL',
-         headline='Eisenkot\u2019s deadline to form a government',
-         dek='Must announce a coalition by Sunday midnight to replace Netanyahu, or ask the president for 14 more days.',
-         source='Israeli politics', badge='REPORTED', banner='MIDNIGHT',
-         field='politics'),
+    dict(num=6, region='EASIA', region_line='FUJIAN \u00b7 CHINA',
+         headline='Fujian tunnel fire: toll 26',
+         dek='CCTV: semi-trailer fire in Jikeng tunnel on the Shenyang\u2013Haikou expressway; most dead were bus passengers.',
+         source='CCTV \u00b7 toll reported Sun', badge='OFFICIAL', banner='TOLL 26',
+         field='disaster'),
     dict(num=7, region='NAM', region_line='WASHINGTON \u00b7 US POLITICS',
          headline='Schumer won\u2019t run again in 2028',
          dek='Senate Democratic leader ends a nearly 50-year career in Congress.',
@@ -1545,12 +1796,12 @@ SMALLS = [
     dict(num=9, region='WORLD', region_line='ONLINE \u00b7 AI',
          headline='AI models find flaws in web encryption',
          dek='OpenAI and Anthropic say their unreleased models each found holes in the maths behind internet encryption.',
-         source='OpenAI \u00b7 Anthropic', badge='CLAIM', banner='WARNING',
+         source='OpenAI \u00b7 Anthropic', badge='CONFIRMED', banner='WARNING',
          field='tech'),
     dict(num=10, region='AFRICA', region_line='BANJUL \u00b7 GAMBIA',
          headline='Barrow leads Gambia\u2019s marble-vote count',
          dek='About 49% in partial results, with about a fifth of polling stations in.',
-         source='partial results', badge='REPORTED', banner='\u224849%',
+         source='partial results', badge='SCHEDULED', banner='\u224849%',
          field='election'),
     dict(num=11, region='OCEANIA', region_line='AUSTRALIA \u00b7 TECH',
          headline='Under-16 social media ban hits 1.5m accounts',
@@ -1567,12 +1818,12 @@ SMALLS = [
 ]
 
 ALSO = [
-    dict(num=14, region='NAM', place='Washington',
+    dict(num=14, region='NAM', place='US',
          text='Nvidia\u2019s Huang grilled in Congress on China', badge='REPORTED',
          field='tech'),
     dict(num=15, region='EU', place='Ukraine',
          text='CIA: Putin unlikely to seek peace before spring 2027', badge='OFFICIAL',
-         field='security'),
+         source='CIA', field='security'),
     dict(num=16, region='NAM', place='Texas',
          text='Port Neches plant emits carcinogens after waiver', source='NYT',
          field='environment'),
@@ -1583,32 +1834,35 @@ ALSO = [
     dict(num=19, region='EU', place='Channel',
          text='3 migrants die in two days', field='migration'),
     dict(num=20, region='OCEANIA', place='Australia',
-         text='Surfer killed by shark in New South Wales', field='weather'),
+         text='Shark kills surfer in New South Wales', field='weather'),
     dict(num=21, region='LATAM', place='Brazil',
          text='President Lula\u2019s surgery a success', field='health'),
     dict(num=22, region='AFRICA', place='Senegal',
          text='President visits Bargny victims\u2019 families', field='disaster'),
     dict(num=23, region='WORLD', place='Climate',
-         text='El Ni\u00f1o weakening a key natural buffer against warming', field='climate'),
+         text='El Ni\u00f1o weakening key natural buffer against warming', field='climate'),
     dict(num=24, region='ME', place='Yemen',
          text='Houthis threaten Riyadh tower, Aramco HQ', badge='CLAIM',
          field='conflict'),
     dict(num=25, region='ME', place='Lebanon',
          text='Hezbollah starts political campaign to defend itself', field='politics'),
     dict(num=26, region='EU', place='London',
-         text='MI6 chief: global conflicts are merging', field='security'),
+         text='MI6 chief: global conflicts are merging', source='MI6',
+         field='security'),
     dict(num=27, region='EU', place='France',
          text='Halves tourist visas for Russians', field='politics'),
     dict(num=28, region='ME', place='Abu Dhabi',
-         text='Hadjar\u2019s first F1 pole, ahead of Verstappen', field='sport'),
+         text='Hadjar starts season finale from first pole, ahead of Verstappen',
+         badge='SCHEDULED', field='sport'),
     dict(num=29, region='WORLD', place='Markets',
          text='Bitcoin near $45,000, still ~24% down on the week', field='markets'),
     dict(num=30, region='NAM', place='Arkansas',
          text='Siloam Springs tornado: 9,000+ without power', field='weather'),
-    dict(num=31, region='NAM', place='Washington',
+    dict(num=31, region='NAM', place='US',
          text='Trump posthumously pardons Billie Holiday', field='culture'),
-    dict(num=32, region='NAM', place='Washington',
-         text='5 days to Dec 11 shutdown deadline; talks go on', field='politics'),
+    dict(num=32, region='NAM', place='US',
+         text='5 days to Dec 11 shutdown deadline; talks go on', badge='SCHEDULED',
+         field='politics'),
     dict(num=33, region='NAM', place='USA',
          text='Warren Buffett laid to rest (died Tue 1 Dec)', field='culture'),
 ]
@@ -1655,16 +1909,28 @@ def main():
               0.3, box_label='map-title')
     draw_map(c, mx + 6, my + 22, mw - 12, 120, fonts)
     lx1, lx2 = mx + 8, mx + 122
-    for i, (lab, place) in enumerate(LEGEND):
-        col = lx1 if i < 6 else lx2
-        row = i if i < 6 else i - 6
+    for i, (lab, place, reg) in enumerate(LEGEND):
+        col = lx1 if i < 7 else lx2
+        row = i if i < 7 else i - 7
         yy = my + 148 + row * 12
-        draw_text(c, col, yy, fonts['sans_bold'], 9, RED, lab,
-                  box_label='leg%d-%s' % (i, lab))
-        draw_text(c, col + text_width(fonts['sans_bold'], 9, lab) + 4, yy,
-                  fonts['sans'], 9, INK, place, box_label='legp%d' % i)
+        rc = REGION[reg]
+        if '×' in lab:
+            pw = text_width(fonts['sans_bold'], 9, lab, 0.3) + 10
+            rrect(c, col, yy - 10, pw, 14, 7, rc)
+            draw_text(c, col + pw / 2, yy, fonts['sans_bold'], 9,
+                      (255, 255, 255), lab, 0.3, align='center',
+                      box_label='leg%d-%s' % (i, lab))
+            tx = col + pw + 4
+        else:
+            c.circle(col + 7, yy - 3, 7, rc)
+            draw_text(c, col + 7, yy, fonts['sans_bold'], 9, (255, 255, 255),
+                      lab, 0.3, align='center',
+                      box_label='leg%d-%s' % (i, lab))
+            tx = col + 18
+        draw_text(c, tx, yy, fonts['sans'], 9, INK, place,
+                  box_label='legp%d' % i)
     draw_text(c, mx + 8, my + 232, fonts['sans'], 9, GREY,
-              'Numbers = cards above \u00b7 dots = also on Sunday',
+              'Pins = story nos. \u00b7 dots = other Sunday stories',
               box_label='map-foot')
     xs5 = [10, 211, 412, 613, 814]
     for st, x in zip(SMALLS[:5], xs5):
