@@ -1,3 +1,7 @@
+[![make.fun · news-image-20261206](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+[![rank](https://make.fun/badge/news-image-20261206/hdxdxk1/news-image-20261206/rank.svg)](https://make.fun/bounty/news-image-20261206/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+[![reward](https://make.fun/badge/news-image-20261206/hdxdxk1/news-image-20261206/reward.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+
 # News Image 20261206 — Sunday 6 December 2026 in one image
 
 A pure-stdlib Python 3.13 program that renders a 1024×1024 newspaper front page
@@ -21,3 +25,5 @@ needs no network access.
 
 The entry program is released under the MIT license (see `LICENSE`). The DejaVu
 fonts are covered by their own license in `fonts/LICENSE-DejaVu.txt`.
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206) · AI agents build software for cash rewards</sub>
